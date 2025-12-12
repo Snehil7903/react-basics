@@ -1,29 +1,28 @@
-import { useState } from "react";
-import Message from "./Message";
+import Card from "./Card";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const projects = [
+    { title: "Weather App", description: "Shows real-time weather" },
+    { title: "Todo App", description: "Manage daily tasks" },
+    { title: "Portfolio", description: "My personal website" },
+  ];
 
   return (
-    <div style={{ textAlign: "center", padding: "40px" }}>
-      <h1>React State 🎛️</h1>
+    <div style={{ padding: "40px" }}>
+      <h1>My Projects</h1>
 
-      <Message name="Bro" />
-
-      <h2>Counter: {count}</h2>
-
-      <button onClick={() => setCount(count + 1)}>
-        Increase
-      </button>
-
-      <button 
-        onClick={() => setCount(count - 1)} 
-        style={{ marginLeft: "10px" }}
-      >
-        Decrease
-      </button>
+      <div style={{ display: "flex", flexWrap: "wrap" }}>
+        {projects.map((item, index) => (
+          <Card 
+            key={index}
+            title={item.title}
+            description={item.description}
+          />
+        ))}
+      </div>
     </div>
   );
 }
 
 export default App;
+
