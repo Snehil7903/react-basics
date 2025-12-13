@@ -1,28 +1,26 @@
-import Card from "./Card";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
 
 function App() {
-  const projects = [
-    { title: "Weather App", description: "Shows real-time weather" },
-    { title: "Todo App", description: "Manage daily tasks" },
-    { title: "Portfolio", description: "My personal website" },
-  ];
-
   return (
-    <div style={{ padding: "40px" }}>
-      <h1>My Projects</h1>
+    <BrowserRouter>
+      <nav style={{ padding: "20px", background: "#004aad" }}>
+        <Link to="/" style={{ color: "white", marginRight: "20px" }}>Home</Link>
+        <Link to="/about" style={{ color: "white", marginRight: "20px" }}>About</Link>
+        <Link to="/projects" style={{ color: "white" }}>Projects</Link>
+      </nav>
 
-      <div style={{ display: "flex", flexWrap: "wrap" }}>
-        {projects.map((item, index) => (
-          <Card 
-            key={index}
-            title={item.title}
-            description={item.description}
-          />
-        ))}
+      <div style={{ padding: "40px" }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+        </Routes>
       </div>
-    </div>
+    </BrowserRouter>
   );
 }
 
 export default App;
-
