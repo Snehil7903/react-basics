@@ -1,18 +1,28 @@
 import { Link, Outlet } from "react-router-dom";
+import { useState } from "react";
 
 function Layout() {
+  const [dark, setDark] = useState(false);
+
   return (
-    <>
-      <nav style={{ padding: "20px", background: "#004aad" }}>
-        <Link to="/" style={{ color: "white", marginRight: "20px" }}>Home</Link>
-        <Link to="/about" style={{ color: "white", marginRight: "20px" }}>About</Link>
-        <Link to="/projects" style={{ color: "white" }}>Projects</Link>
+    <div className={dark ? "dark" : ""}>
+      <nav className="navbar">
+        <h3>Portfolio</h3>
+
+        <div>
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/projects">Projects</Link>
+          <button onClick={() => setDark(!dark)}>
+            {dark ? "Light" : "Dark"}
+          </button>
+        </div>
       </nav>
 
-      <div style={{ padding: "40px" }}>
+      <div className="container">
         <Outlet />
       </div>
-    </>
+    </div>
   );
 }
 
