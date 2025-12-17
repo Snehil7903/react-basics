@@ -1,5 +1,5 @@
 ### 🚀 Live Demo
-https://vercel.com/snehil-rajs-projects/react-basics
+https://react-basics-ivory.vercel.app/
 
 
 # React + Vite
